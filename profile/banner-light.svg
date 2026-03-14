@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+  <rect width="800" height="200" fill="#f5f5fa"/>
+  <text x="400" y="95" text-anchor="middle" font-family="'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace" font-size="52" font-weight="300" fill="#3a3a66" letter-spacing="14">petri labs</text>
+  <text x="400" y="140" text-anchor="middle" font-family="'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace" font-size="16" font-weight="300" fill="#777799" letter-spacing="4">emergent systems research platform</text>
+  <line x1="250" y1="160" x2="550" y2="160" stroke="#ccccdd" stroke-width="1"/>
+</svg>
