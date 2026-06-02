@@ -7,11 +7,12 @@
 
   <br/><br/>
 
-  Each playground is a real-time simulation you can probe, measure, and experiment on -- directly in the browser. No behavior is hand-coded. Everything you observe emerged from simple local rules and selection pressure.
+  Each playground is a real-time simulation you can probe, measure, and experiment on -- directly in the browser. Nothing is hand-scripted: everything you watch arises from simple local rules. The unusual part is the hypothesis lab -- every playground runs replicated control-vs-treatment trials and reports effect sizes and p-values, in the browser, with no server and no account.
 
   <br/><br/>
 
   [![petri-labs.org](https://img.shields.io/badge/petri--labs.org-live-8888cc?style=flat-square&labelColor=0d0d1a)](https://petri-labs.org)
+  [![petri-labs-mcp on npm](https://img.shields.io/npm/v/petri-labs-mcp?style=flat-square&label=petri-labs-mcp&labelColor=0d0d1a&color=8888cc)](https://www.npmjs.com/package/petri-labs-mcp)
   [![License: MIT](https://img.shields.io/badge/license-MIT-555555?style=flat-square&labelColor=0d0d1a)](https://github.com/petrilabs/petri-labs/blob/main/LICENSE)
 
 </div>
@@ -20,36 +21,52 @@
 
 ### Playgrounds
 
-| | Playground | Domain | Status | Description |
+All five are live, each on its own subdomain. Open a URL and the simulation is already running.
+
+| | Playground | Domain | Status | What emerges |
 |---|---|---|---|---|
-| 01 | **origin** | [origin.petri-labs.org](https://origin.petri-labs.org) | `live` | Artificial life. Neural network organisms evolve, hunt, and speciate through natural selection. |
-| 02 | **swarm** | swarm.petri-labs.org | `planned` | Collective intelligence. Flocking, foraging, and quorum sensing from local interaction rules. |
-| 03 | **morph** | morph.petri-labs.org | `planned` | Pattern formation. Reaction-diffusion systems produce spots, stripes, and spirals. |
-| 04 | **market** | market.petri-labs.org | `planned` | Emergent economics. Trading agents generate bubbles, crashes, and fat-tailed distributions. |
-| 05 | **social** | social.petri-labs.org | `planned` | Opinion dynamics. Agents on networks polarize, form echo chambers, or reach consensus. |
+| 01 | **origin** | [origin.petri-labs.org](https://origin.petri-labs.org) | `live` | Artificial life. Neural-network organisms evolve, hunt, and speciate through natural selection. |
+| 02 | **swarm** | [swarm.petri-labs.org](https://swarm.petri-labs.org) | `live` | Collective intelligence. Flocking and order from three local boid rules. |
+| 03 | **morph** | [morph.petri-labs.org](https://morph.petri-labs.org) | `live` | Pattern formation. Reaction-diffusion Turing patterns -- spots, stripes, mazes, spirals. |
+| 04 | **market** | [market.petri-labs.org](https://market.petri-labs.org) | `live` | Emergent economics. Order-book agents generate bubbles, crashes, and fat-tailed returns. |
+| 05 | **social** | [social.petri-labs.org](https://social.petri-labs.org) | `live` | Opinion dynamics. Agents on networks polarize, form echo chambers, or reach consensus. |
 
 ---
 
 ### Approach
 
-Every playground follows the same structure:
+Every playground follows the same three-mode structure:
 
-- **Sandbox** -- Adjust parameters in real time and observe what happens.
-- **Challenges** -- Structured puzzles with defined win conditions.
-- **Lab** -- State a hypothesis in plain language. The system designs and runs replicated experiments, then reports effect sizes and p-values.
+- **Sandbox** -- Adjust parameters in real time and watch what happens.
+- **Challenges** -- Structured puzzles with defined win conditions, run live on the simulation.
+- **Lab** -- State a hypothesis in plain language. The lab designs a control/treatment experiment, runs N seeded replicates, and reports Wilcoxon / Holm-Bonferroni statistics, effect sizes, and confidence intervals -- no account, no network.
+
+---
+
+### For agents
+
+The same experiment engine, exposed to LLM agents over the [Model Context Protocol](https://modelcontextprotocol.io):
+
+```jsonc
+// add to your MCP client (Claude Desktop / Code, Cursor, ...)
+{ "mcpServers": { "petri-labs": { "command": "npx", "args": ["-y", "petri-labs-mcp"] } } }
+```
+
+An agent can `describe_model`, then `run_experiment` a control-vs-treatment contrast and get back the same statistical report the in-browser Lab produces -- deterministically. [`petri-labs-mcp`](https://www.npmjs.com/package/petri-labs-mcp) on npm.
 
 ---
 
 ### Stack
 
 ```
-Rust              Simulation engines compiled to WebAssembly
-TypeScript        UI, rendering, mode routing (no framework)
-Canvas2D          Real-time visualization with LOD and particle effects
-Cloudflare        Edge deployment, API proxy, DNS
+Rust              origin's simulation engine, compiled to WebAssembly
+TypeScript        the swarm / morph / market / social engines, plus all UI and routing (no framework)
+WebGL2 + Canvas2D real-time visualization
+Cloudflare        edge deployment, hypothesis-lab API proxy, DNS
+MCP + Node        petri-labs-mcp: the simulations as agent-callable, reproducible experiments
 ```
 
-Nothing to install. No accounts. Open a URL and the simulation is running.
+Nothing to install to explore. No accounts. Open a URL and the simulation is running.
 
 ---
 
