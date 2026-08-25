@@ -5,73 +5,39 @@
     <img alt="petri labs" src="https://raw.githubusercontent.com/petrilabs/.github/main/profile/banner-dark.svg" width="600">
   </picture>
 
-  <br/><br/>
+  <br><br>
 
-  Each playground is a real-time simulation you can probe, measure, and experiment on -- directly in the browser. Nothing is hand-scripted: everything you watch arises from simple local rules. The unusual part is the hypothesis lab -- every playground runs replicated control-vs-treatment trials and reports effect sizes and p-values, in the browser, with no server and no account.
+  Public developer tools and reproducible research instruments for software, data, and intelligent systems.
 
-  <br/><br/>
+  <br><br>
 
-  [![petri-labs.org](https://img.shields.io/badge/petri--labs.org-live-8888cc?style=flat-square&labelColor=0d0d1a)](https://petri-labs.org)
-  [![petri-labs-mcp on npm](https://img.shields.io/npm/v/petri-labs-mcp?style=flat-square&label=petri-labs-mcp&labelColor=0d0d1a&color=8888cc)](https://www.npmjs.com/package/petri-labs-mcp)
-  [![License: MIT](https://img.shields.io/badge/license-MIT-555555?style=flat-square&labelColor=0d0d1a)](https://github.com/petrilabs/petri-labs/blob/main/LICENSE)
-
+  [Website](https://petri-labs.org/) · [Developer tools](https://petri-labs.org/tools/) · [Research](https://petri-labs.org/research/) · [Benchmark](https://petri-labs.org/bench/)
 </div>
 
----
+## Developer tools
 
-### Playgrounds
+| Instrument | What it reveals | Start |
+|---|---|---|
+| [piiscope](https://petri-labs.org/tools/piiscope/) | Personal data and privacy risk across files and databases | [GitHub](https://github.com/barissozudogru/piiscope) · `pip install piiscope` |
+| [release-intel-mcp](https://petri-labs.org/tools/release-intel-mcp/) | Release context across commits, pull requests, issues, and contributors | [GitHub](https://github.com/barissozudogru/release-intel-mcp) · `npx -y @barissozudogru/release-intel-mcp` |
+| [test-intel-mcp](https://petri-labs.org/tools/test-intel-mcp/) | Coverage gaps, likely test mappings, and test priority signals | [GitHub](https://github.com/barissozudogru/test-intel-mcp) · `npx -y @barissozudogru/test-intel-mcp` |
+| [envdrift](https://petri-labs.org/tools/envdrift/) | Missing keys, type mismatches, and placeholders across environment files | [GitHub](https://github.com/barissozudogru/envdrift) · `npx @barissozudogru/envdrift` |
+| [healthcheck-gen](https://petri-labs.org/tools/healthcheck-gen/) | A reviewable Docker health check inferred from an existing Dockerfile | [GitHub](https://github.com/barissozudogru/healthcheck-gen) · `npx @barissozudogru/healthcheck-gen` |
+| [portscan-dev](https://petri-labs.org/tools/portscan-dev/) | The local processes listening on development and service ports | [GitHub](https://github.com/barissozudogru/portscan-dev) · `npx @barissozudogru/portscan-dev` |
+| [dep-health](https://petri-labs.org/tools/dep-health/) | Dependency freshness, maintenance, deprecation, and adoption signals | [GitHub](https://github.com/barissozudogru/dep-health) · `npx @barissozudogru/dep-health` |
 
-All five are live, each on its own subdomain. Open a URL and the simulation is already running.
+Each instrument has a focused page with capabilities, use cases, limits, package links, and public source where available.
 
-| | Playground | Domain | Status | What emerges |
-|---|---|---|---|---|
-| 01 | **origin** | [origin.petri-labs.org](https://origin.petri-labs.org) | `live` | Artificial life. Neural-network organisms evolve, hunt, and speciate through natural selection. |
-| 02 | **swarm** | [swarm.petri-labs.org](https://swarm.petri-labs.org) | `live` | Collective intelligence. Flocking and order from three local boid rules. |
-| 03 | **morph** | [morph.petri-labs.org](https://morph.petri-labs.org) | `live` | Pattern formation. Reaction-diffusion Turing patterns -- spots, stripes, mazes, spirals. |
-| 04 | **market** | [market.petri-labs.org](https://market.petri-labs.org) | `live` | Emergent economics. Order-book agents generate bubbles, crashes, and fat-tailed returns. |
-| 05 | **social** | [social.petri-labs.org](https://social.petri-labs.org) | `live` | Opinion dynamics. Agents on networks polarize, form echo chambers, or reach consensus. |
+## Research instruments
 
----
+Five live model worlds share one experimental grammar: perturb a system, run seeded replicates, and measure what changed.
 
-### Approach
+| World | System under observation |
+|---|---|
+| [origin](https://origin.petri-labs.org/) | Evolution and artificial life |
+| [swarm](https://swarm.petri-labs.org/) | Collective motion and local rules |
+| [morph](https://morph.petri-labs.org/) | Reaction diffusion and pattern formation |
+| [market](https://market.petri-labs.org/) | Agent trading and price dynamics |
+| [social](https://social.petri-labs.org/) | Opinion networks and polarization |
 
-Every playground follows the same three-mode structure:
-
-- **Sandbox** -- Adjust parameters in real time and watch what happens.
-- **Challenges** -- Structured puzzles with defined win conditions, run live on the simulation.
-- **Lab** -- State a hypothesis in plain language. The lab designs a control/treatment experiment, runs N seeded replicates, and reports Wilcoxon / Holm-Bonferroni statistics, effect sizes, and confidence intervals -- no account, no network.
-
----
-
-### For agents
-
-The same experiment engine, exposed to LLM agents over the [Model Context Protocol](https://modelcontextprotocol.io):
-
-```jsonc
-// add to your MCP client (Claude Desktop / Code, Cursor, ...)
-{ "mcpServers": { "petri-labs": { "command": "npx", "args": ["-y", "petri-labs-mcp"] } } }
-```
-
-An agent can `describe_model`, then `run_experiment` a control-vs-treatment contrast and get back the same statistical report the in-browser Lab produces -- deterministically. [`petri-labs-mcp`](https://www.npmjs.com/package/petri-labs-mcp) on npm.
-
----
-
-### Stack
-
-```
-Rust              origin's simulation engine, compiled to WebAssembly
-TypeScript        the swarm / morph / market / social engines, plus all UI and routing (no framework)
-WebGL2 + Canvas2D real-time visualization
-Cloudflare        edge deployment, hypothesis-lab API proxy, DNS
-MCP + Node        petri-labs-mcp: the simulations as agent-callable, reproducible experiments
-```
-
-Nothing to install to explore. No accounts. Open a URL and the simulation is running.
-
----
-
-<div align="center">
-
-Built by [Baris Sozudogru](https://github.com/barissozudogru)
-
-</div>
+[petri-bench](https://petri-labs.org/bench/) tests whether model agents can investigate these systems through controlled experiments. The same experiment layer is available to MCP clients through [`petri-labs-mcp`](https://www.npmjs.com/package/petri-labs-mcp).
